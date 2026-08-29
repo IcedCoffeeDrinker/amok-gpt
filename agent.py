@@ -3,9 +3,10 @@ from context_window import ContextWindow
 from prompts import system_prompt_agent, system_prompt_agent_action_summary, objective
 
 class Agent:
-    def __init__(self, context_window):
+    def __init__(self, context_window, name, model="gemma3:12b"):
         self.context_window = context_window
-        self.model = "gemma3:12b"
+        self.name = name
+        self.model = model
         self.system_prompt = system_prompt_agent
         self.goal = objective
 

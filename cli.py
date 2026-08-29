@@ -68,7 +68,14 @@ class AmokCLI:
                 while self.running:
                     while not self.update_queue.empty():
                         panel, content = self.update_queue.get()
-                        self.layout[self.panel_mapping[panel]].renderable.plain = content
+                        old_panel = self.panels[panel]
+                        self.panels[panel] = Panel(
+                            Text(content),
+                            title=old_panel.title,
+                            border_style=old_panel.border_style
+                        )
+                        self.layout[self.panel_mapping[panel]].update(self.panels[panel])
+                        #self.layout[self.panel_mapping[panel]].renderable.plain = content
                     live.update(self.layout)
                     time.sleep(0.1)
             except KeyboardInterrupt:

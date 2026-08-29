@@ -10,7 +10,7 @@ class ContextWindow:
     def __init__(self, name, max_entries=20):
         self.name = name
         self.max_entries = max_entries
-        self.context_window_file = f"context_window{self.name}.json"
+        self.context_window_file = f"context_window_{self.name}.json"
         if not os.path.exists(self.context_window_file):
             with open(self.context_window_file, "w") as f:
                 json.dump([], f)
